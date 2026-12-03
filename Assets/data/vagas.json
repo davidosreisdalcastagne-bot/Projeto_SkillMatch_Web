@@ -1,0 +1,42 @@
+[
+  {
+    "id": "vaga_1",
+    "empresa": "Nubank",
+    "cargo": "Front-End Jr",
+    "senioridade": "Júnior",
+    "stack": "Fundamentos Web",
+    "requisitos": ["HTML", "CSS", "JavaScript"],
+    "salario": 4500,
+    "modalidade": "Remoto"
+  },
+  {
+    "id": "vaga_2",
+    "empresa": "Zup Innovation",
+    "cargo": "React JR",
+    "senioridade": "Júnior",
+    "stack": "Ecossistema React",
+    "requisitos": ["JavaScript", "React", "TypeScript", "Git"],
+    "salario": 4200,
+    "modalidade": "Remoto"
+  },
+  {
+    "id": "vaga_3",
+    "empresa": "Mercado Livre",
+    "cargo": "Web Jr",
+    "senioridade": "Júnior",
+    "stack": "Front-End Moderno",
+    "requisitos": ["HTML", "JavaScript", "CSS", "React"],
+    "salario": 4800,
+    "modalidade": "Híbrido"
+  },
+  {
+    "id": "vaga_4",
+    "empresa": "iFood",
+    "cargo": "Desenvolvedor(a) Front-End Jr",
+    "senioridade": "Júnior",
+    "stack": "Interfaces Responsivas",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git", "Acessibilidade"],
+    "salario": 4600,
+    "modalidade": "Híbrido"
+  }
+]
