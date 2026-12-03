@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillMatch Web — Análise de Compatibilidade para Vagas Front-End</title>
+  <meta
+    name="description"
+    content="Analise a compatibilidade do seu perfil com vagas de Front-End Júnior, descubra habilidades faltantes e receba recomendações personalizadas de estudo."
+  />
+  <link rel="stylesheet" href="./Assets/styles/pagina.style.css" />
+</head>
+<body>
+  <header>
+    <div class="cabecalho-conteudo">
+      <img
+        src="./Assets/img/logo.svg"
+        alt="Logotipo do SkillMatch Web"
+        width="48"
+        height="48"
+      />
+      <div class="cabecalho-textos">
+        <h1>SkillMatch Web</h1>
+        <p>Plataforma de compatibilidade entre candidatos e vagas de Front-End</p>
+      </div>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="#secao-perfil">Seu Perfil</a></li>
+        <li><a href="#secao-destaque">Melhor Vaga</a></li>
+        <li><a href="#secao-vagas">Vagas Analisadas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="secao-perfil" aria-labelledby="titulo-perfil">
+      <h2 id="titulo-perfil">Perfil do Candidato</h2>
+      <!-- O formulário de perfil entrará aqui no próximo passo -->
+      <div id="container-formulario"></div>
+    </section>
+
+    <section id="secao-destaque" aria-labelledby="titulo-destaque">
+      <h2 id="titulo-destaque">Vaga Mais Compatível</h2>
+      <!-- Card da melhor vaga e recomendação de estudo -->
+      <div id="container-destaque" aria-live="polite"></div>
+    </section>
+
+    <section id="secao-vagas" aria-labelledby="titulo-vagas">
+      <h2 id="titulo-vagas">Catálogo de Vagas Analisadas</h2>
+      <!-- Estados de carregamento/erro e listagem dinâmica dos cards -->
+      <div id="status-requisicao" role="status" aria-live="polite"></div>
+      <div id="lista-vagas"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Desenvolvido por Davi dos Reis Dalcastagné</p>
+  </footer>
+
+  <script type="module" src="./Assets/scripts/main.js"></script>
+</body>
+</html>
