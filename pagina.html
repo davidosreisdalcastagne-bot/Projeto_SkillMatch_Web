@@ -38,7 +38,57 @@
     <section id="secao-perfil" aria-labelledby="titulo-perfil">
       <h2 id="titulo-perfil">Perfil do Candidato</h2>
       <!-- O formulário de perfil entrará aqui no próximo passo -->
-      <div id="container-formulario"></div>
+      <form id="form-perfil">
+  <div class="campo-grupo">
+    <label for="nome-candidato">Nome completo:</label>
+    <input
+      type="text"
+      id="nome-candidato"
+      name="nome"
+      placeholder="Ex: Davi dos Reis Dalcastagné"
+      required
+    />
+  </div>
+
+  <div class="campo-grupo">
+    <label for="area-interesse">Área de interesse:</label>
+    <select id="area-interesse" name="area" required>
+      <option value="" disabled selected>Selecione uma vaga ou área...</option>
+      <option value="Front-End Jr">Front-End Jr (Nubank)</option>
+      <option value="React JR">React JR (Zup Innovation)</option>
+      <option value="Web Jr">Web Jr (Mercado Livre)</option>
+      <option value="Desenvolvedor(a) Front-End Jr">Desenvolvedor(a) Front-End Jr (iFood)</option>
+    </select>
+  </div>
+
+  <div class="campo-grupo">
+    <label for="habilidades-candidato">Habilidades técnicas (separadas por vírgula):</label>
+    <textarea
+      id="habilidades-candidato"
+      name="habilidades"
+      rows="3"
+      placeholder="Ex: HTML, CSS, JavaScript, Git, React"
+      required
+    ></textarea>
+  </div>
+
+  <div class="campo-grupo">
+    <label for="experiencia-candidato">Tempo de experiência (em anos):</label>
+    <input
+      type="number"
+      id="experiencia-candidato"
+      name="experiencia"
+      min="0"
+      step="0.5"
+      placeholder="Ex: 1.5"
+      required
+    />
+  </div>
+
+  <p id="mensagem-erro" role="alert" aria-live="assertive"></p>
+
+  <button type="submit">Analisar Compatibilidade</button>
+</form>
     </section>
 
     <section id="secao-destaque" aria-labelledby="titulo-destaque">
