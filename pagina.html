@@ -15,9 +15,9 @@
     <div class="cabecalho-conteudo">
       <img
         src="./Assets/img/logo.svg"
-        alt="Logotipo do SkillMatch Web"
-        width="48"
-        height="48"
+        alt="Logotipo SCTEC do SkillMatch Web"
+        width="120"
+        height="38"
       />
       <div class="cabecalho-textos">
         <h1>SkillMatch Web</h1>
@@ -37,69 +37,75 @@
   <main>
     <section id="secao-perfil" aria-labelledby="titulo-perfil">
       <h2 id="titulo-perfil">Perfil do Candidato</h2>
-      <!-- O formulário de perfil entrará aqui no próximo passo -->
+
+      <img
+        src="./Assets/img/ilustracao-perfil.svg"
+        alt="Mapa conectado de Santa Catarina em verde"
+        class="ilustracao-fundo-perfil"
+        width="320"
+        height="240"
+      />
+
       <form id="form-perfil">
-  <div class="campo-grupo">
-    <label for="nome-candidato">Nome completo:</label>
-    <input
-      type="text"
-      id="nome-candidato"
-      name="nome"
-      placeholder="Ex: Davi dos Reis Dalcastagné"
-      required
-    />
-  </div>
+        <div class="campo-grupo">
+          <label for="nome-candidato">Nome completo:</label>
+          <input
+            type="text"
+            id="nome-candidato"
+            name="nome"
+            placeholder="Ex: Davi dos Reis Dalcastagné"
+            required
+          />
+        </div>
 
-  <div class="campo-grupo">
-    <label for="area-interesse">Área de interesse:</label>
-    <select id="area-interesse" name="area" required>
-      <option value="" disabled selected>Selecione uma vaga ou área...</option>
-      <option value="Front-End Jr">Front-End Jr (Nubank)</option>
-      <option value="React JR">React JR (Zup Innovation)</option>
-      <option value="Web Jr">Web Jr (Mercado Livre)</option>
-      <option value="Desenvolvedor(a) Front-End Jr">Desenvolvedor(a) Front-End Jr (iFood)</option>
-    </select>
-  </div>
+        <div class="campo-grupo">
+          <label for="area-interesse">Área de interesse:</label>
+          <select id="area-interesse" name="area" required>
+            <option value="" disabled selected>Selecione uma vaga ou área...</option>
+            <option value="Front-End Jr">Front-End Jr (Nubank)</option>
+            <option value="React JR">React JR (Zup Innovation)</option>
+            <option value="Web Jr">Web Jr (Mercado Livre)</option>
+            <option value="Desenvolvedor(a) Front-End Jr">Desenvolvedor(a) Front-End Jr (iFood)</option>
+          </select>
+        </div>
 
-  <div class="campo-grupo">
-    <label for="habilidades-candidato">Habilidades técnicas (separadas por vírgula):</label>
-    <textarea
-      id="habilidades-candidato"
-      name="habilidades"
-      rows="3"
-      placeholder="Ex: HTML, CSS, JavaScript, Git, React"
-      required
-    ></textarea>
-  </div>
+        <div class="campo-grupo">
+          <label for="habilidades-candidato">Habilidades técnicas (separadas por vírgula):</label>
+          <textarea
+            id="habilidades-candidato"
+            name="habilidades"
+            rows="3"
+            placeholder="Ex: HTML, CSS, JavaScript, Git, React"
+            required
+          ></textarea>
+        </div>
 
-  <div class="campo-grupo">
-    <label for="experiencia-candidato">Tempo de experiência (em anos):</label>
-    <input
-      type="number"
-      id="experiencia-candidato"
-      name="experiencia"
-      min="0"
-      step="0.5"
-      placeholder="Ex: 1.5"
-      required
-    />
-  </div>
+        <div class="campo-grupo">
+          <label for="experiencia-candidato">Tempo de experiência (em anos):</label>
+          <input
+            type="number"
+            id="experiencia-candidato"
+            name="experiencia"
+            min="0"
+            step="0.5"
+            placeholder="Ex: 1.5"
+            required
+          />
+        </div>
 
-  <p id="mensagem-erro" role="alert" aria-live="assertive"></p>
+        <p id="mensagem-erro" role="alert" aria-live="assertive"></p>
 
-  <button type="submit">Analisar Compatibilidade</button>
-</form>
+        <button type="submit">Analisar Compatibilidade</button>
+      </form>
     </section>
 
     <section id="secao-destaque" aria-labelledby="titulo-destaque">
       <h2 id="titulo-destaque">Vaga Mais Compatível</h2>
-      <!-- Card da melhor vaga e recomendação de estudo -->
       <div id="container-destaque" aria-live="polite"></div>
     </section>
 
     <section id="secao-vagas" aria-labelledby="titulo-vagas">
       <h2 id="titulo-vagas">Catálogo de Vagas Analisadas</h2>
-      <!-- Estados de carregamento/erro e listagem dinâmica dos cards -->
       <div id="status-requisicao" role="status" aria-live="polite"></div>
       <div id="lista-vagas"></div>
     </section>
