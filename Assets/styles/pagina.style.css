@@ -16,7 +16,7 @@ body {
   flex-direction: column;
 }
 
-/* 2. CABEÇALHO E NAVEGAÇÃO */
+/* 2. CABEÇALHO E NAVEGAÇÃO  */
 header {
   background-color: black;
   color: white;
@@ -73,7 +73,7 @@ nav a:focus {
   border-color: palegreen;
 }
 
-/* 3. CONTEÚDO PRINCIPAL E SEÇÕES */
+/* 3. CONTEÚDO PRINCIPAL E SEÇÕES*/
 main {
   flex: 1;
   width: 100%;
@@ -99,21 +99,10 @@ section h2 {
   padding-left: 0.65rem;
 }
 
-/* 4. BLOCO DO PERFIL E FORMULÁRIO (COM BORDA E MAPA NO FUNDO) */
-.ilustracao-fundo-perfil {
-  position: absolute;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  width: 20rem;
-  height: auto;
-  opacity: 0.3;
-  pointer-events: none;
-  z-index: 1;
-}
-
+/* 4. BLOCO DO PERFIL E FORMULÁRIO (COM BORDA) */
 #form-perfil {
   position: relative;
-  z-index: 0;
+  overflow: hidden;
   background-color: white;
   border: 0.125rem solid seagreen;
   border-radius: 0.5rem;
@@ -123,11 +112,24 @@ section h2 {
   gap: 1rem;
 }
 
+.ilustracao-fundo-perfil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 1.5rem;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .campo-grupo,
 #mensagem-erro,
 #form-perfil button[type="submit"] {
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
 .campo-grupo {
