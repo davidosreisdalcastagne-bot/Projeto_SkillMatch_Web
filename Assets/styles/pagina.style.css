@@ -1,0 +1,242 @@
+/* 1. RESET E CONFIGURAÇÃO BASE (MOBILE-FIRST) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: honeydew;
+  color: black;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. CABEÇALHO E NAVEGAÇÃO  */
+header {
+  background-color: black;
+  color: white;
+  padding: 1.25rem;
+  border-bottom: 0.25rem solid forestgreen;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cabecalho-textos h1 {
+  font-size: 1.5rem;
+  color: palegreen;
+}
+
+.cabecalho-textos p {
+  font-size: 0.9rem;
+  color: white;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: palegreen;
+  font-weight: bold;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.75rem;
+  border: 0.1rem solid seagreen;
+  border-radius: 0.35rem;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: forestgreen;
+  color: white;
+  border-color: palegreen;
+}
+
+/* 3. CONTEÚDO PRINCIPAL E SEÇÕES*/
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+section h2 {
+  font-size: 1.3rem;
+  color: darkgreen;
+  border-left: 0.3rem solid forestgreen;
+  padding-left: 0.65rem;
+}
+
+/* 4. BLOCO DO PERFIL E FORMULÁRIO (COM BORDA) */
+.perfil-container {
+  position: relative;
+  overflow: hidden;
+  background-color: white;
+  border: 0.125rem solid seagreen;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+}
+
+.ilustracao-fundo-perfil {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#form-perfil {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo-grupo label {
+  font-weight: bold;
+  color: black;
+  font-size: 0.95rem;
+}
+
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  width: 100%;
+  padding: 0.65rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: mintcream;
+  color: black;
+  border: 0.1rem solid darkslategray;
+  border-radius: 0.35rem;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus {
+  outline: 0.15rem solid forestgreen;
+  background-color: white;
+}
+
+#mensagem-erro {
+  color: crimson;
+  font-weight: bold;
+  font-size: 0.95rem;
+  min-height: 1.25rem;
+}
+
+button[type="submit"] {
+  background-color: darkgreen;
+  color: white;
+  border: 0.125rem solid black;
+  border-radius: 0.35rem;
+  padding: 0.8rem 1.25rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+  background-color: forestgreen;
+}
+
+/* 5. VAGA DESTAQUE E CATÁLOGO DE VAGAS (CARDS) */
+#container-destaque {
+  background-color: mintcream;
+  border: 0.15rem solid darkgreen;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+#status-requisicao {
+  font-weight: bold;
+  color: darkslategray;
+}
+
+#lista-vagas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-vaga {
+  background-color: white;
+  border: 0.125rem solid seagreen;
+  border-radius: 0.5rem;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-vaga h3 {
+  color: darkgreen;
+  font-size: 1.15rem;
+}
+
+/* 6. RODAPÉ */
+footer {
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 1.15rem;
+  border-top: 0.25rem solid forestgreen;
+  font-size: 0.95rem;
+}
+
+/* 7. RESPONSIVIDADE PARA TELAS MAIORES (DESKTOP) */
+@media (min-width: 48rem) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2rem;
+  }
+
+  #lista-vagas {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .card-vaga {
+    flex: 1 1 20rem;
+  }
+}
