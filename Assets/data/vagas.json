@@ -7,7 +7,8 @@
     "stack": "Fundamentos Web",
     "requisitos": ["HTML", "CSS", "JavaScript"],
     "salario": 4500,
-    "modalidade": "Remoto"
+    "modalidade": "Remoto",
+    "experienciaMinima": 1
   },
   {
     "id": "vaga_2",
@@ -17,7 +18,8 @@
     "stack": "Ecossistema React",
     "requisitos": ["JavaScript", "React", "TypeScript", "Git"],
     "salario": 4200,
-    "modalidade": "Remoto"
+    "modalidade": "Remoto",
+    "experienciaMinima": 2
   },
   {
     "id": "vaga_3",
@@ -27,7 +29,8 @@
     "stack": "Front-End Moderno",
     "requisitos": ["HTML", "JavaScript", "CSS", "React"],
     "salario": 4800,
-    "modalidade": "Híbrido"
+    "modalidade": "Híbrido",
+    "experienciaMinima": 1.5
   },
   {
     "id": "vaga_4",
@@ -37,6 +40,7 @@
     "stack": "Interfaces Responsivas",
     "requisitos": ["HTML", "CSS", "JavaScript", "Git", "Acessibilidade"],
     "salario": 4600,
-    "modalidade": "Híbrido"
+    "modalidade": "Híbrido",
+    "experienciaMinima": 2
   }
 ]
