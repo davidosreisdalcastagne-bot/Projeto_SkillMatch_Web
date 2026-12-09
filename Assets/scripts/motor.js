@@ -1,69 +1,71 @@
+const SUGESTOES_ESTUDO = {
+  html: "Curso de HTML5 Semântico e Acessibilidade (MDN Web Docs / Curso em Vídeo)",
+  css: "Formação CSS Grid, Flexbox e Responsividade (Alura / Origamid)",
+  javascript: "Curso de JavaScript Moderno ES6+ e Assincronismo (MDN / Origamid)",
+  react: "Documentação Oficial do React (react.dev) e Curso React Completo",
+  typescript: "TypeScript Handbook Oficial ou Curso TypeScript do Zero",
+  git: "Curso prático de Git e GitHub para Controle de Versão (Curso em Vídeo)",
+  acessibilidade: "Guia WCAG e Acessibilidade na Web (MDN Web Docs / W3C)"
+};
+
 export class Candidato {
   constructor(nome, areaInteresse, habilidades, experiencia) {
-    this.nome = nome;
-    this.areaInteresse = areaInteresse;
-    this.habilidades = Array.isArray(habilidades)
+    this.nome = nome.trim();
+    this.areaInteresse = areaInteresse.trim();
+    const listaLimpa = Array.isArray(habilidades)
       ? habilidades.map(hab => hab.trim().toLowerCase()).filter(Boolean)
       : [];
+    this.habilidadesSet = new Set(listaLimpa);
+    this.habilidades = Array.from(this.habilidadesSet);
     this.experiencia = Number(experiencia) || 0;
   }
 
   possuiHabilidade(habilidade) {
-    return this.habilidades.includes(habilidade.trim().toLowerCase());
-  }
-
-  resumirPerfil() {
-    return `${this.nome} (${this.experiencia} ano(s) de experiência) — Interesse: ${this.areaInteresse}`;
+    return this.habilidadesSet.has(habilidade.trim().toLowerCase());
   }
 }
 
 export class Vaga {
-  constructor(empresa, cargo, requisitos, experienciaMinima = 0) {
+  constructor({ id, empresa, cargo, senioridade, requisitos, salario, modalidade, experienciaMinima = 0 }) {
+    this.id = id;
     this.empresa = empresa;
     this.cargo = cargo;
+    this.senioridade = senioridade || "Júnior";
     this.requisitos = requisitos;
+    this.salario = salario;
+    this.modalidade = modalidade;
     this.experienciaMinima = Number(experienciaMinima) || 0;
   }
 
   calcularCompatibilidade(candidato) {
-    let requisitosAtendidos = 0;
-
-    this.requisitos.forEach(requisito => {
-      if (candidato.possuiHabilidade(requisito)) {
-        requisitosAtendidos++;
-      }
-    });
+    const encontradas = this.requisitos.filter(req => candidato.possuiHabilidade(req));
+    const faltantes = this.requisitos.filter(req => !candidato.possuiHabilidade(req));
 
     const porcentagem = this.requisitos.length > 0
-      ? (requisitosAtendidos / this.requisitos.length) * 100
+      ? (encontradas.length / this.requisitos.length) * 100
       : 0;
 
-    const habilidadesFaltantes = this.requisitos.filter(
-      requisito => !candidato.possuiHabilidade(requisito)
-    );
-
-    let classificacao = "Baixa";
-    if (porcentagem >= 80) {
-      classificacao = "Alta";
-    } else if (porcentagem >= 50) {
-      classificacao = "Média";
-    }
-
     return {
+      id: this.id,
       empresa: this.empresa,
       cargo: this.cargo,
+      senioridade: this.senioridade,
+      salario: this.salario,
+      modalidade: this.modalidade,
+      experienciaMinima: this.experienciaMinima,
+      encontradas,
+      faltantes,
       porcentagem,
       porcentagemFormatada: `${porcentagem.toFixed(0)}%`,
-      classificacao,
-      faltantes: habilidadesFaltantes
+      classificacao: classificarPorcentagem(porcentagem)
     };
   }
 }
 
 export class VagaFrontEnd extends Vaga {
-  constructor(empresa, cargo, requisitos, experienciaMinima = 0, stackPrincipal = "Front-End") {
-    super(empresa, cargo, requisitos, experienciaMinima);
-    this.stackPrincipal = stackPrincipal;
+  constructor(dadosVaga) {
+    super(dadosVaga);
+    this.stackPrincipal = dadosVaga.stack || "Front-End";
   }
 
   calcularCompatibilidade(candidato) {
@@ -76,16 +78,9 @@ export class VagaFrontEnd extends Vaga {
     }
 
     const matchDeCargo =
-      candidato.areaInteresse.trim().toLowerCase() === this.cargo.trim().toLowerCase();
+      candidato.areaInteresse.toLowerCase() === this.cargo.trim().toLowerCase();
     if (matchDeCargo) {
       porcentagemFinal = Math.min(100, porcentagemFinal + 5);
-    }
-
-    let classificacaoFinal = "Baixa";
-    if (porcentagemFinal >= 80) {
-      classificacaoFinal = "Alta";
-    } else if (porcentagemFinal >= 50) {
-      classificacaoFinal = "Média";
     }
 
     return {
@@ -94,7 +89,58 @@ export class VagaFrontEnd extends Vaga {
       atendeExperiencia,
       porcentagem: porcentagemFinal,
       porcentagemFormatada: `${porcentagemFinal.toFixed(0)}%`,
-      classificacao: classificacaoFinal
+      classificacao: classificarPorcentagem(porcentagemFinal)
     };
   }
+}
+
+export function classificarPorcentagem(porcentagem) {
+  if (porcentagem >= 80) return "Alta";
+  if (porcentagem >= 50) return "Média";
+  return "Baixa";
+}
+
+export function gerarRecomendacaoEstudo(faltantes) {
+  if (!faltantes || faltantes.length === 0) {
+    return "Parabéns! Você atende a todos os requisitos técnicos desta vaga. Continue praticando projetos reais.";
+  }
+
+  const trilhas = faltantes.map(skill => {
+    const chave = skill.trim().toLowerCase();
+    const curso = SUGESTOES_ESTUDO[chave] || `Estudar documentação oficial e projetos práticos de ${skill}`;
+    return `${skill}: ${curso}`;
+  });
+
+  return `Para alcançar 100% de aderência, priorize: ${trilhas.join(" | ")}`;
+}
+
+export function elegerMelhorVaga(vagasAnalisadas, candidato) {
+  if (!vagasAnalisadas || vagasAnalisadas.length === 0) return null;
+
+  return vagasAnalisadas.reduce((melhor, atual) => {
+    if (atual.porcentagem > melhor.porcentagem) {
+      return atual;
+    }
+
+    if (atual.porcentagem === melhor.porcentagem) {
+      const atualAtendeExp = candidato.experiencia >= atual.experienciaMinima;
+      const melhorAtendeExp = candidato.experiencia >= melhor.experienciaMinima;
+
+      if (atualAtendeExp && !melhorAtendeExp) return atual;
+      if (atualAtendeExp && melhorAtendeExp && atual.experienciaMinima > melhor.experienciaMinima) {
+        return atual;
+      }
+    }
+
+    return melhor;
+  });
+}
+
+export function criarContadorAnalises() {
+  let totalAnalises = 0;
+
+  return function registrarAnalise() {
+    totalAnalises++;
+    return totalAnalises;
+  };
 }
