@@ -3,120 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script type="module" src="./Assets/scripts/main.js"></script>
-  <link rel="stylesheet" href="./Assets/styles/pagina.style.css" />
-  <title>SkillMatch Web — Análise de Compatibilidade para Vagas Front-End</title>
   <meta
     name="description"
-    content="Analise a compatibilidade do seu perfil com vagas de Front-End Júnior, descubra habilidades faltantes e receba recomendações personalizadas de estudo."
+    content="SkillMatch Web — Analise a compatibilidade das suas habilidades técnicas com vagas de tecnologia e receba recomendações de estudo."
   />
-
+  <title>SkillMatch Web | Compatibilidade de Vagas</title>
+  <link rel="stylesheet" href="./Assets/styles/style.css" />
 </head>
 <body>
-  <header>
-    <div class="cabecalho-conteudo">
-      <img
-        src="./Assets/img/logo.svg"
-        alt="Logotipo SCTEC do SkillMatch Web"
-        width="120"
-        height="38"
-      />
-      <div class="cabecalho-textos">
-        <h1>SkillMatch Web</h1>
-        <p>Plataforma de compatibilidade entre candidatos e vagas de Front-End</p>
-      </div>
+  <header class="cabecalho">
+    <div class="container">
+      <h1>SkillMatch Web</h1>
+      <p>Descubra sua compatibilidade técnica com as melhores vagas e receba uma trilha personalizada de estudos.</p>
     </div>
-
-    <nav aria-label="Navegação principal">
-      <ul>
-        <li><a href="#secao-perfil">Seu Perfil</a></li>
-        <li><a href="#secao-destaque">Melhor Vaga</a></li>
-        <li><a href="#secao-vagas">Vagas Analisadas</a></li>
-      </ul>
-    </nav>
   </header>
 
-  <main>
-    <section id="secao-perfil" aria-labelledby="titulo-perfil">
-      <h2 id="titulo-perfil">Perfil do Candidato</h2>
+  <main class="container">
+    <!-- Seção do Formulário de Perfil do Candidato -->
+    <section id="secao-formulario" class="secao-card" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Seu Perfil Profissional</h2>
 
-      <form id="form-perfil">
-        
-        <img
-        src="./Assets/img/ilustracao-perfil.svg"
-        alt="Mapa conectado de Santa Catarina em verde"
-        class="ilustracao-fundo-perfil"
-        width="320"
-        height="240"
-      />
-
+      <form id="form-perfil" novalidate>
         <div class="campo-grupo">
-          <label for="nome-candidato">Nome completo:</label>
+          <label for="nome">Nome completo *</label>
           <input
             type="text"
-            id="nome-candidato"
+            id="nome"
             name="nome"
-            placeholder="Ex: Davi dos Reis Dalcastagné"
+            placeholder="Ex: Ana Silva"
             required
+            aria-describedby="erro-nome"
           />
+          <span id="erro-nome" class="mensagem-erro" role="alert" aria-live="polite"></span>
         </div>
 
         <div class="campo-grupo">
-          <label for="area-interesse">Área de interesse:</label>
-          <select id="area-interesse" name="area" required>
-            <option value="" disabled selected>Selecione uma vaga ou área...</option>
-            <option value="Front-End Jr">Front-End Jr (Nubank)</option>
-            <option value="React JR">React JR (Zup Innovation)</option>
-            <option value="Web Jr">Web Jr (Mercado Livre)</option>
-            <option value="Desenvolvedor(a) Front-End Jr">Desenvolvedor(a) Front-End Jr (iFood)</option>
+          <label for="area-interesse">Área de interesse *</label>
+          <select id="area-interesse" name="areaInteresse" required aria-describedby="erro-area">
+            <option value="">Selecione uma área...</option>
+            <option value="Front-End">Front-End</option>
+            <option value="Back-End">Back-End</option>
+            <option value="Full-Stack">Full-Stack</option>
           </select>
+          <span id="erro-area" class="mensagem-erro" role="alert" aria-live="polite"></span>
         </div>
 
         <div class="campo-grupo">
-          <label for="habilidades-candidato">Habilidades técnicas (separadas por vírgula):</label>
-          <textarea
-            id="habilidades-candidato"
+          <label for="habilidades">Habilidades técnicas (separadas por vírgula) *</label>
+          <input
+            type="text"
+            id="habilidades"
             name="habilidades"
-            rows="3"
-            placeholder="Ex: HTML, CSS, JavaScript, Git, React"
+            placeholder="Ex: HTML, CSS, JavaScript, React"
             required
-          ></textarea>
+            aria-describedby="ajuda-habilidades erro-habilidades"
+          />
+          <small id="ajuda-habilidades" class="texto-ajuda">
+            Informe suas tecnologias separadas por vírgula.
+          </small>
+          <span id="erro-habilidades" class="mensagem-erro" role="alert" aria-live="polite"></span>
         </div>
 
         <div class="campo-grupo">
-          <label for="experiencia-candidato">Tempo de experiência (em anos):</label>
+          <label for="experiencia">Tempo de experiência (em anos) *</label>
           <input
             type="number"
-            id="experiencia-candidato"
+            id="experiencia"
             name="experiencia"
             min="0"
+            max="50"
             step="0.5"
             placeholder="Ex: 1.5"
             required
+            aria-describedby="erro-experiencia"
           />
+          <span id="erro-experiencia" class="mensagem-erro" role="alert" aria-live="polite"></span>
         </div>
 
-        <p id="mensagem-erro" role="alert" aria-live="assertive"></p>
-
-        <button type="submit">Analisar Compatibilidade</button>
+        <div class="acoes-formulario">
+          <button type="submit" id="btn-analisar" class="btn-primario">
+            Analisar Compatibilidade
+          </button>
+          <button type="button" id="btn-limpar" class="btn-secundario">
+            Limpar Perfil Salvo
+          </button>
+        </div>
       </form>
     </section>
 
-    <section id="secao-destaque" aria-labelledby="titulo-destaque">
-      <h2 id="titulo-destaque">Vaga Mais Compatível</h2>
-      <div id="container-destaque" aria-live="polite"></div>
-    </section>
+    <!-- Seção de Resultados da Análise -->
+    <section id="secao-resultados" class="secao-card" aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Resultados da Análise</h2>
 
-    <section id="secao-vagas" aria-labelledby="titulo-vagas">
-      <h2 id="titulo-vagas">Catálogo de Vagas Analisadas</h2>
-      <div id="status-requisicao" role="status" aria-live="polite"></div>
-      <div id="lista-vagas"></div>
+      <!-- Estados assíncronos: carregando, vazio ou erro -->
+      <div id="status-vagas"></div>
+
+      <!-- Contador da sessão (closure) -->
+      <p id="contador-analises" class="contador-sessao"></p>
+
+      <!-- Destaque da melhor vaga eleita pelo reduce() + recomendação de estudo -->
+      <div id="container-destaque"></div>
+
+      <!-- Lista completa de cards gerados dinamicamente pelo .map() -->
+      <div id="lista-vagas" class="grade-vagas"></div>
     </section>
   </main>
 
-  <footer>
-    <p>Desenvolvido por Davi dos Reis Dalcastagné</p>
+  <footer class="rodape">
+    <div class="container">
+      <p>SkillMatch Web &copy; 2026 — Projeto de Análise de Compatibilidade Profissional</p>
+    </div>
   </footer>
 
+  <script type="module" src="./Assets/scripts/main.js"></script>
 </body>
 </html>
