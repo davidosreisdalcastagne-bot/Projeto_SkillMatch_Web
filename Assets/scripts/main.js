@@ -11,7 +11,9 @@ import {
   exibirEstadoErro,
   limparEstadoStatus,
   renderizarResultados,
-  atualizarContadorSessao
+  atualizarContadorSessao,
+  exibirErrosFormulario,
+  limparErrosFormulario
 } from "./ui.js";
 
 let catalogoVagas = [];
@@ -54,6 +56,55 @@ export function executarAnalisePerfil(dadosFormulario, callbackConclusao = aoCon
   }
 }
 
+function validarFormulario(dados) {
+  const erros = {};
+
+  if (!dados.nome || dados.nome.length < 4) {
+    erros.nome = "Informe seu nome completo (mínimo 4 caracteres).";
+  }
+
+  if (!dados.areaInteresse) {
+    erros["area-interesse"] = "Selecione uma área de interesse.";
+  }
+
+  if (dados.habilidades.length === 0) {
+    erros.habilidades = "Informe pelo menos uma habilidade técnica.";
+  }
+
+  if (Number.isNaN(dados.experiencia) || dados.experiencia < 0 || dados.experiencia > 50) {
+    erros.experiencia = "Informe um tempo de experiência válido (entre 0 e 50 anos).";
+  }
+
+  return erros;
+}
+
+function aoEnviarFormulario(evento) {
+  evento.preventDefault();
+
+  const dadosFormulario = {
+    nome: document.getElementById("nome").value.trim(),
+    areaInteresse: document.getElementById("area-interesse").value,
+    habilidades: document
+      .getElementById("habilidades")
+      .value.split(",")
+      .map(skill => skill.trim())
+      .filter(Boolean),
+    experiencia: parseFloat(document.getElementById("experiencia").value)
+  };
+
+  const erros = validarFormulario(dadosFormulario);
+
+  if (Object.keys(erros).length > 0) {
+    exibirErrosFormulario(erros);
+    const primeiroCampoComErro = Object.keys(erros)[0];
+    document.getElementById(primeiroCampoComErro)?.focus();
+    return;
+  }
+
+  limparErrosFormulario();
+  executarAnalisePerfil(dadosFormulario);
+}
+
 async function inicializarAplicacao() {
   exibirEstadoCarregando("Buscando oportunidades disponíveis...");
 
@@ -73,4 +124,9 @@ async function inicializarAplicacao() {
 
 document.addEventListener("DOMContentLoaded", () => {
   inicializarAplicacao();
+
+  const formPerfil = document.getElementById("form-perfil");
+  if (formPerfil) {
+    formPerfil.addEventListener("submit", aoEnviarFormulario);
+  }
 });

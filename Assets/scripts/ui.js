@@ -86,3 +86,38 @@ export function renderizarResultados(vagasAnalisadas, melhorVaga, recomendacao) 
       .join("");
   }
 }
+export function exibirErrosFormulario(erros) {
+  limparErrosFormulario();
+
+  Object.entries(erros).forEach(([campo, mensagem]) => {
+    const input = document.getElementById(campo);
+    const spanErro = document.getElementById(
+      campo === "area-interesse" ? "erro-area" : `erro-${campo}`
+    );
+
+    if (input) {
+      input.setAttribute("aria-invalid", "true");
+    }
+    if (spanErro) {
+      spanErro.textContent = mensagem;
+    }
+  });
+}
+
+export function limparErrosFormulario() {
+  const campos = ["nome", "area-interesse", "habilidades", "experiencia"];
+
+  campos.forEach(campo => {
+    const input = document.getElementById(campo);
+    const spanErro = document.getElementById(
+      campo === "area-interesse" ? "erro-area" : `erro-${campo}`
+    );
+
+    if (input) {
+      input.removeAttribute("aria-invalid");
+    }
+    if (spanErro) {
+      spanErro.textContent = "";
+    }
+  });
+}
