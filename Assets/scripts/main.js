@@ -18,6 +18,43 @@ import {
 
 let catalogoVagas = [];
 const registrarAnalise = criarContadorAnalises();
+const CHAVE_STORAGE_PERFIL = "skillmatch_perfil_candidato";
+
+function salvarPerfilLocalStorage(dadosPerfil) {
+  localStorage.setItem(CHAVE_STORAGE_PERFIL, JSON.stringify(dadosPerfil));
+}
+
+function carregarPerfilLocalStorage() {
+  const dadosSalvos = localStorage.getItem(CHAVE_STORAGE_PERFIL);
+
+  if (!dadosSalvos) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(dadosSalvos);
+  } catch (erro) {
+    console.warn("Dados salvos no localStorage estavam corrompidos:", erro);
+    return null;
+  }
+}
+
+function limparPerfilLocalStorage() {
+  localStorage.removeItem(CHAVE_STORAGE_PERFIL);
+}
+
+function coletarDadosFormulario() {
+  return {
+    nome: document.getElementById("nome").value.trim(),
+    areaInteresse: document.getElementById("area-interesse").value,
+    habilidades: document
+      .getElementById("habilidades")
+      .value.split(",")
+      .map(skill => skill.trim())
+      .filter(Boolean),
+    experiencia: parseFloat(document.getElementById("experiencia").value)
+  };
+}
 
 function aoConcluirAnalise({ candidato, melhorVaga, totalSessao }) {
   atualizarContadorSessao(totalSessao);
@@ -78,20 +115,22 @@ function validarFormulario(dados) {
   return erros;
 }
 
+function preencherFormulario(dados) {
+  document.getElementById("nome").value = dados.nome ?? "";
+  document.getElementById("area-interesse").value = dados.areaInteresse ?? "";
+  document.getElementById("habilidades").value = Array.isArray(dados.habilidades)
+    ? dados.habilidades.join(", ")
+    : "";
+  document.getElementById("experiencia").value =
+    dados.experiencia !== null && dados.experiencia !== undefined && !Number.isNaN(dados.experiencia)
+      ? dados.experiencia
+      : "";
+}
+
 function aoEnviarFormulario(evento) {
   evento.preventDefault();
 
-  const dadosFormulario = {
-    nome: document.getElementById("nome").value.trim(),
-    areaInteresse: document.getElementById("area-interesse").value,
-    habilidades: document
-      .getElementById("habilidades")
-      .value.split(",")
-      .map(skill => skill.trim())
-      .filter(Boolean),
-    experiencia: parseFloat(document.getElementById("experiencia").value)
-  };
-
+  const dadosFormulario = coletarDadosFormulario();
   const erros = validarFormulario(dadosFormulario);
 
   if (Object.keys(erros).length > 0) {
@@ -102,7 +141,21 @@ function aoEnviarFormulario(evento) {
   }
 
   limparErrosFormulario();
+  salvarPerfilLocalStorage(dadosFormulario);
   executarAnalisePerfil(dadosFormulario);
+}
+
+function aoLimparPerfil() {
+  limparPerfilLocalStorage();
+  limparErrosFormulario();
+
+  const formPerfil = document.getElementById("form-perfil");
+  if (formPerfil) formPerfil.reset();
+
+  const containerDestaque = document.getElementById("container-destaque");
+  const listaVagas = document.getElementById("lista-vagas");
+  if (containerDestaque) containerDestaque.innerHTML = "";
+  if (listaVagas) listaVagas.innerHTML = "";
 }
 
 async function inicializarAplicacao() {
@@ -117,6 +170,15 @@ async function inicializarAplicacao() {
     }
 
     limparEstadoStatus();
+
+    const perfilSalvo = carregarPerfilLocalStorage();
+    if (perfilSalvo) {
+      preencherFormulario(perfilSalvo);
+
+      if (Object.keys(validarFormulario(perfilSalvo)).length === 0) {
+        executarAnalisePerfil(perfilSalvo);
+      }
+    }
   } catch (erro) {
     exibirEstadoErro("Erro ao carregar o catálogo de vagas. Verifique sua conexão ou o servidor local (Live Server).");
   }
@@ -128,5 +190,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const formPerfil = document.getElementById("form-perfil");
   if (formPerfil) {
     formPerfil.addEventListener("submit", aoEnviarFormulario);
+
+    const salvarRascunho = () => {
+      salvarPerfilLocalStorage(coletarDadosFormulario());
+    };
+
+    formPerfil.addEventListener("input", salvarRascunho);
+    formPerfil.addEventListener("change", salvarRascunho);
+  }
+
+  const btnLimpar = document.getElementById("btn-limpar");
+  if (btnLimpar) {
+    btnLimpar.addEventListener("click", aoLimparPerfil);
   }
 });
